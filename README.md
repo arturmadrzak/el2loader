@@ -19,7 +19,7 @@ The loader discovers its boot device automatically and loads the EFI images from
 
 ## Dependencies
 
-- [qebspil](https://github.com/TravMurav/qebspil) — remote processor initialization.
+- [qebspil](https://github.com/arturmadrzak/qebspil) — remote processor initialization (my fork with patches not yet upstreamed to: [qebspil-upstream](https://github.com/TravMurav/qebspil))
 - [slbounce](https://github.com/TravMurav/slbounce) — EL2 boot support.
 - GRUB.
 
