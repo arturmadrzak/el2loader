@@ -1,0 +1,31 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable
+          rustup target add aarch64-unknown-uefi
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Upload EFI binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: el2loader
+          path: target/aarch64-unknown-uefi/release/el2loader.efi
+          if-no-files-found: error
